@@ -69,6 +69,7 @@ class PostUpdateView(LoginRequiredMixin, UpdateView):
 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import Group
+
 from django.shortcuts import redirect
 
 @login_required
@@ -88,16 +89,19 @@ class PostUpdate(PermissionRequiredMixin, UpdateView):
     ...
 
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect
-from .models import Subscriber
+from django.shortcuts import get_object_or_404, redirect
+from .models import Category, Subscriber
 
 @login_required
 def subscribe(request, category_id):
-    Subscriber.objects.get_or_create(user=request.user, category_id=category_id)
-    return redirect('category_detail', category_id=category_id)
+    category = get_object_or_404(Category, id=category_id)
+    subscriber, created = Subscriber.objects.get_or_create(user=request.user)
+    subscriber.categories.add(category)
+    return redirect('category_detail', category_id=category.id)
 
 @login_required
 def unsubscribe(request, category_id):
-    Subscriber.objects.filter(user=request.user, category_id=category_id).delete()
-    return redirect('category_detail', category_id=category_id)
-
+    category = get_object_or_404(Category, id=category_id)
+    subscriber = get_object_or_404(Subscriber, user=request.user)
+    subscriber.categories.remove(category)
+    return redirect('category_detail', category_id=category.id)

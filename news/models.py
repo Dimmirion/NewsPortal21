@@ -93,12 +93,24 @@ def add_user_to_common_group(sender, instance, created, **kwargs):
 
 from django.db import models
 from django.contrib.auth.models import User
-from news.models import Category, Post
-
 
 class Subscriber(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='subscriber'
+    )
+    categories = models.ManyToManyField(
+        'Category',
+        related_name='subscribers'
+    )
+    email_verified = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        unique_together = ('user', 'category')
+        verbose_name = 'Подписчик'
+        verbose_name_plural = 'Подписчики'
+
+    def __str__(self):
+        return f'{self.user.username} (подписан на {self.categories.count()} категорий)'

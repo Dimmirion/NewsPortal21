@@ -2,7 +2,9 @@ from django.urls import path
 from .views import NewsList, NewsSearch, NewsCreate, ArticleCreate, PostUpdate, PostDelete
 from .views import PostUpdateView
 from .views import become_author  # Импортируем функцию
+from .views import subscribe, unsubscribe
 
+app_name = 'news'
 
 urlpatterns = [
     path('news/', NewsList.as_view(), name='news_list'),
@@ -16,4 +18,6 @@ urlpatterns = [
     path('articles/<int:pk>/delete/', PostDelete.as_view(), name='article_delete'),
     path('post/<int:pk>/edit/', PostUpdateView.as_view(), name='post_edit'),
     path('become-author/', become_author, name='become_author'),
+    path('category/<int:category_id>/subscribe/', subscribe, name='subscribe'),
+    path('category/<int:category_id>/unsubscribe/', unsubscribe, name='unsubscribe'),
 ]

@@ -15,3 +15,11 @@
 <div class="content mb-5">
     {{ post.content|safe|linebreaks }}
 </div>
+
+{% if user.is_authenticated %}
+  {% if category in user.subscriber.categories.all %}
+    <a href="{% url 'unsubscribe' category.id %}" class="btn btn-danger">Отписаться</a>
+  {% else %}
+    <a href="{% url 'subscribe' category.id %}" class="btn btn-success">Подписаться</a>
+  {% endif %}
+{% endif %}

@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.yandex',
     'django_crontab',
+    'django_celery_beat',
 ]
 
 CRONJOBS = [
@@ -82,6 +83,17 @@ SERVER_EMAIL = 'your_email@yandex.ru'
 
 # Site URL for absolute links in emails
 SITE_URL = 'http://127.0.0.1:8000'  # замените на ваш домен
+
+# Celery settings
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'Europe/Moscow'
+CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+
+ROOT_URLCONF = 'NewsPortal.urls'
+WSGI_APPLICATION = 'NewsPortal.wsgi.application'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
